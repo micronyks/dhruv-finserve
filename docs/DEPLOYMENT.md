@@ -16,6 +16,8 @@ This is a constrained launch path, not an enterprise availability or backup guar
 4. Use the existing Neon PostgreSQL database only after confirming it contains no test/customer data you do not intend to expose. Set its pooled connection URL in Cloudflare's encrypted secret settings. Do not paste credentials into source control or chat.
 5. Apply migrations once from a trusted local terminal with the production `DATABASE_URL` set securely, or via a protected deployment release step. Run `npm run db:migrate`; do not run the demo seed against production.
 
+The deployed app uses Drizzle's Neon HTTP driver for runtime queries. This uses HTTPS requests to Neon rather than a long-lived PostgreSQL TCP connection from a Worker. The local migration and seed scripts still use Postgres.js from a normal Node.js process.
+
 ## Required production environment variables
 
 Set these in Cloudflare's server-side variables/secrets. Use a fresh random `AUTH_SECRET` for production and exact, comma-separated administrator Google account emails in `ADMIN_ALLOWED_EMAILS`.
