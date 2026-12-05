@@ -1,0 +1,3 @@
+# Email notifications
+
+Email delivery uses the Gmail API with OAuth 2.0 refresh-token flow. Configure `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN`, `BUSINESS_NOTIFICATION_EMAIL`, and `EMAIL_FROM_ADDRESS` server-side. Grant the OAuth application permission to send mail for the account represented by the refresh token, and use a sender address authorized by that Gmail account. On submission, the lead is stored first; the application then sends a minimal notification and records sent/failed/not-configured status. Provider failures do not undo the lead. Do not log tokens or expose them to the browser. Verify Google's current OAuth publishing and user-consent requirements before production use.

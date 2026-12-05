@@ -1,0 +1,1 @@
+import type {MetadataRoute} from "next";import {config} from "@/lib/config";export default function sitemap():MetadataRoute.Sitemap{return ["/","/about","/services","/contact","/privacy","/terms","/disclaimer"].map(path=>({url:`${config.siteUrl}${path}`,lastModified:new Date(),changeFrequency:"monthly",priority:path==="/"?1:.6}))}
