@@ -3,6 +3,7 @@ import Button from "@mui/material/Button";
 import { config } from "@/lib/config";
 import { Logo } from "@/components/brand-logo";
 import { MaterialIcon } from "@/components/material-icon";
+import { brandTagline } from "@/lib/brand";
 
 export { Logo } from "@/components/brand-logo";
 
@@ -19,6 +20,7 @@ export function SiteFooter() {
       <div className="footer-brand-column">
         <Logo/>
         <p className="footer-intro">Helping you make more informed financial decisions, with clarity and a personal approach.</p>
+        <p className="footer-tagline">{brandTagline}</p>
       </div>
       <div><b>Explore</b><div className="footer-links"><Link href="/services">Our services</Link><Link href="/about">About Dhruv Finserve</Link><Link href="/contact">Contact</Link><Link href="/admin/dashboard">Admin portal</Link></div></div>
       <div><b>Information</b><div className="footer-links"><Link href="/privacy">Privacy policy</Link><Link href="/terms">Terms</Link><Link href="/disclaimer">Disclaimer</Link></div></div>
